@@ -30,13 +30,7 @@ app.post('/produtos', (req, res) => {
     });
 });
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-    console.log("Servidor rodando");
-});
-    console.log('Servidor rodando na porta 3000');
-});// LISTAR PRODUTOS
+// LISTAR PRODUTOS
 app.get('/produtos', (req, res) => {
     const sql = "SELECT * FROM produtos";
 
@@ -48,4 +42,10 @@ app.get('/produtos', (req, res) => {
 
         res.json(result);
     });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
 });
