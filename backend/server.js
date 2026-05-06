@@ -2,18 +2,18 @@ const express = require('express');
 const cors = require('cors');
 const app = express();
 
-const db = require('./db');
+//const db = require('./db');
 
 app.use(cors());
 app.use(express.json());
 
 // TESTE
-app.get('/', (req, res) => {
+//app.get('/', (req, res) => {
     res.send('API funcionando!');
 });
 
 // CADASTRAR PRODUTO
-app.post('/produtos', (req, res) => {
+//app.post('/produtos', (req, res) => {
     console.log("REQUISIÇÃO RECEBIDA");
 
     const { nome, quantidade } = req.body;
