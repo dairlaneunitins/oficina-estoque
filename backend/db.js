@@ -1,6 +1,10 @@
-const connection = mysql.createConnection({
-    host: 'SEU_HOST',
-    user: 'SEU_USER',
-    password: 'SUA_SENHA',
-    database: 'SEU_DATABASE'
+const { Pool } = require('pg');
+
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
+    }
 });
+
+module.exports = pool;
